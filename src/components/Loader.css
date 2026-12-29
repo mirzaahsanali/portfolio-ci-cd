@@ -1,0 +1,121 @@
+.loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsl(0, 0%, 7%);
+    z-index: 9999;
+    transition: background-color 1s ease-in-out;
+    overflow: hidden;
+}
+
+.loader-container.expanding {
+    background: transparent;
+    pointer-events: none;
+}
+
+@font-face {
+  font-family: 'Nok';
+  src: url('/Fonts/nok.otf') format('opentype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.loader-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    font-family: 'Nok', sans-serif;
+    font-style: normal;
+    font-size: 9em;
+    font-weight: 700;
+    color: hsl(45, 100%, 72%);
+    line-height: 1.2;
+}
+
+.name-fade {
+    animation: nameSequence 3s ease-in-out forwards;
+}
+
+.portfolio-wrapper {
+    display: flex;
+}
+
+.letter-p, .letter-rest {
+    animation: letterFade 2.5s ease-in-out forwards;
+}
+
+.letter-o {
+    display: inline-block;
+    animation: oStay 2.5s ease-in-out forwards;
+}
+
+.expanding .letter-o {
+    display: inline-block;
+    animation: oExpand 1s ease-in forwards;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.expanding .letter-p, .expanding .letter-rest {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+@keyframes nameSequence {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes letterFade {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    60% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes oStay {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+@keyframes oExpand {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        transform: scale(200);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    .loader-text {
+        font-size: 6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .loader-text {
+        font-size: 5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .loader-text {
+        font-size: 4rem;
+    }
+}

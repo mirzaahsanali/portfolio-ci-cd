@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 45 100% 72%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 63%;
+
+    --accent: 45 100% 72%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 45 100% 72%;
+
+    --radius: 0.875rem;
+
+    --sidebar-background: 0 0% 13%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 45 100% 72%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 45 100% 72%;
+
+    /* Custom tokens */
+    --vcard-bg: 0 0% 7%;
+    --vcard-card: 0 0% 15%;
+    --vcard-card-border: 0 0% 22%;
+    --vcard-text-light: 0 0% 75%;
+    --vcard-text-muted: 0 0% 55%;
+    --vcard-gold: 45 100% 72%;
+    --vcard-gold-dark: 45 80% 55%;
+    --vcard-separator: 0 0% 20%;
+    --vcard-shadow: 45 100% 72% / 0.05;
+    --vcard-timeline: 45 100% 72%;
+  }
+
+  .light {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 93%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 45 100% 50%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 93%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 85%;
+    --sidebar-ring: 45 100% 50%;
+
+    /* Custom tokens */
+    --vcard-bg: 0 0% 96%;
+    --vcard-card: 0 0% 100%;
+    --vcard-card-border: 0 0% 85%;
+    --vcard-text-light: 0 0% 35%;
+    --vcard-text-muted: 0 0% 50%;
+    --vcard-gold: 45 100% 45%;
+    --vcard-gold-dark: 45 80% 40%;
+    --vcard-separator: 0 0% 88%;
+    --vcard-shadow: 0 0% 0% / 0.08;
+    --vcard-timeline: 45 100% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: #ffeda4; /* your highlight color */
+    color: #272727;         /* text color when selected */
+  }
+}
+
+@layer utilities {
+  .website-content {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .website-content.visible {
+    opacity: 1;
+    visibility: visible;
+    animation: websiteFadeIn 1.5s ease-out;
+  }
+}
+
+@keyframes websiteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--vcard-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--vcard-card-border));
+  border-radius: 10px;
+}
+
+/* Progress bar animation */
+@keyframes progress-fill {
+  from { width: 0; }
+  to { width: var(--progress-width); }
+}
+
+.progress-fill {
+  animation: progress-fill 1s ease-in-out forwards;
+}
+
+/* Detail view animations */
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes detail-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-detail-in {
+  animation: detail-in 0.3s ease-out;
+}
+
+.animate-detail-out {
+  animation: detail-out 0.25s ease-in forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.25s ease-out forwards;
+}
+
+/* Filter buttons */
+.filter-btn.active {
+  color: hsl(var(--vcard-gold));
+}
+
+/* Testimonials custom styles */
+.testimonial-card {
+  background: hsl(var(--vcard-card));
+  border: 1px solid hsl(var(--vcard-card-border));
+  border-radius: 14px;
+  padding: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 209, 102, 0.3);
+  box-shadow: 0px 0px 20px rgba(255, 209, 102, 0.12);
+}
+
+.avatar-particles {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.hi-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px)));
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: hsl(45, 100%, 72%);
+  opacity: 1;
+  white-space: nowrap;
+  animation: hi-projectile var(--duration, 0.9s) ease-out forwards;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes hi-projectile {
+  to {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)));
+    opacity: 0;
+  }
+}
+
+/* Light mode adjustments for devicon SVGs that may be dark */
+.light .github-icon-invert {
+  filter: invert(0);
+}
+
+/* Scrollbar styling */
+.scrollbar-rounded::-webkit-scrollbar {
+  height: 8px; /* horizontal scrollbar */
+}
+
+.scrollbar-rounded::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-rounded::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 9999px; /* makes it fully rounded */
+}
+
+.scrollbar-rounded::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+@keyframes avatarWiggle {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(-3deg); }
+  40%  { transform: rotate(3deg); }
+  60%  { transform: rotate(-2deg); }
+  80%  { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.avatar-nudge {
+  animation: avatarWiggle 0.5s ease;
+}
+
+@keyframes scrollIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+}
+
+.animate-scroll-in {
+  animation: scrollIn 0.4s ease-in-out forwards;
+}
+
+.animate-scroll-out {
+  animation: scrollOut 0.4s ease-in-out forwards;
+}
