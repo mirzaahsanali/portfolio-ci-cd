@@ -25,7 +25,7 @@ const Index = () => (
           <section id="skills" className={card}>
             <SkillsPage />
           </section>
-          <section id="projects" className={card}>
+          <section id="projects-broken" className={card}>
             <PortfolioPage />
           </section>
           <section id="blog" className={card}>
