@@ -107,6 +107,7 @@ export const profile = {
   bio: [
     "I’m a MERN Developer & Graphic Designer who enjoys turning ideas into clean, functional, and visually engaging digital experiences. I focus on creating user-friendly interfaces backed by solid, scalable code, blending aesthetics with performance.",
     "From concept to deployment, I pay attention to the details that make products feel intuitive and impactful. I’m always exploring new tools and technologies to refine my craft and build solutions that not only look good but work seamlessly.",
+    "Portfolio release two deployed through GitHub Actions.",
   ],
 };
 
