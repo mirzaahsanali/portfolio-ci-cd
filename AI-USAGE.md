@@ -2,7 +2,7 @@
 
 Tool used: Claude Code with the Claude Opus 5.6 model, by Anthropic.
 
-The portfolio design, text, images and original React code are my own earlier work. For this lab, Claude Code was used to:
+The portfolio site already existed before this lab. For the lab, Claude Code was used to:
 
 - copy the portfolio into this project and change it from separate tabs to one page with section IDs
 - set the Vite `base`, add the build step that writes the page content into `index.html`, and remove unused packages and the offline cache
