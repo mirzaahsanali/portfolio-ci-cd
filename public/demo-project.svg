@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Demo project">
+  <rect width="1200" height="900" fill="#1e1e1f"/>
+  <rect x="60" y="60" width="1080" height="780" rx="40" fill="none" stroke="#ffdb70" stroke-width="8" stroke-dasharray="36 24"/>
+  <text x="600" y="430" fill="#ffdb70" font-family="Poppins, Arial, sans-serif" font-size="150" font-weight="600" text-anchor="middle">DEMO</text>
+  <text x="600" y="550" fill="#d6d6d6" font-family="Poppins, Arial, sans-serif" font-size="56" text-anchor="middle">CI/CD lab project</text>
+</svg>
