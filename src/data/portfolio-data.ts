@@ -308,6 +308,17 @@ export const tools: TechItem[] = [
 // ==================== PROJECTS ====================
 export const projects: Project[] = [
   {
+    img: `${import.meta.env.BASE_URL}demo-project.svg`,
+    title: "Demo Project (CI/CD Lab)",
+    category: "Web Development",
+    shortDesc: "A demo card added through a feature pull request for the CI/CD lab.",
+    detailedDesc: "This is not a real client project. It was added on the feature/add-project branch to show that a merged pull request is deployed automatically by GitHub Actions.",
+    techStack: ["GitHub Actions", "GitHub Pages", "Vite"],
+    liveDemo: "https://mirzaahsanali.github.io/portfolio-ci-cd/",
+    githubRepo: "https://github.com/mirzaahsanali/portfolio-ci-cd",
+    gallery: [`${import.meta.env.BASE_URL}demo-project.svg`],
+  },
+  {
     img: getProjectGallery("Zee Organics", "Social Media Designs")[0],
     title: "Zee Organics",
     category: "Social Media Designs",
